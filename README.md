@@ -20,7 +20,8 @@ computer, needs nothing installed, and keeps your data on your computer.
 |---|---|
 | Mac (macOS 11 or later, Apple Silicon and Intel) | [Download Hangar-macOS.zip](release/Hangar-macOS.zip?raw=true) |
 | Windows 10 and 11 | [Download Hangar-Windows.exe](release/Hangar-Windows.exe?raw=true) |
-| Linux | Build it on Linux: see [Building from source](#building-from-source) |
+| Linux, most PCs (x86-64) | [Download Hangar-Linux-x64](release/Hangar-Linux-x64?raw=true) |
+| Linux on ARM (e.g. Raspberry Pi 4 or 5, 64-bit) | [Download Hangar-Linux-arm64](release/Hangar-Linux-arm64?raw=true) |
 
 **Mac:** unzip, drag **Hangar** to Applications and open it. The first time, macOS says it can't check Hangar for
 malicious software, because the app isn't notarised by Apple (that needs a paid Apple developer account). On macOS 15
@@ -35,6 +36,11 @@ After that it opens normally.
 
 **Windows:** double-click **Hangar-Windows.exe**. If SmartScreen warns about an unknown publisher, choose
 **More info**, then **Run anyway**.
+
+**Linux:** make the file runnable and start it: `chmod +x Hangar-Linux-x64 && ./Hangar-Linux-x64` (or
+`Hangar-Linux-arm64` on an ARM computer). It uses the usual desktop libraries, which most Linux desktops already have.
+On Debian or Ubuntu, if one is missing: `sudo apt install libwayland-client0 libwayland-cursor0 libwayland-egl1
+libx11-xcb1 libxkbcommon-x11-0 libegl1 libxcursor1`.
 
 The Hangar window opens straight away. Close it to quit.
 
@@ -101,13 +107,14 @@ npm test             # the checks
 go run .             # run it straight from the source
 ```
 
-The Windows program builds on any computer. The Mac app builds on a Mac. A Linux program that draws windows needs
-Linux's own graphics libraries, so build it on Linux (or with Docker running anywhere):
+The Windows program builds on any computer. The Mac app builds on a Mac. The Linux programs need Linux's own
+graphics libraries to build, so `npm run build` makes them inside Docker when Docker is running
+(`scripts/check-linux.sh` then checks they start on a plain Debian); on a Linux computer itself:
 
 ```sh
 sudo apt install gcc pkg-config libwayland-dev libx11-dev libx11-xcb-dev libxkbcommon-x11-dev \
   libgles2-mesa-dev libegl1-mesa-dev libffi-dev libxcursor-dev libvulkan-dev     # Debian/Ubuntu
-scripts/build-linux.sh                                                          # writes release/Hangar-Linux-x64
+scripts/build-linux.sh release/Hangar-Linux-x64 dev amd64                       # or arm64 on an ARM computer
 ```
 
 More checks, run with environment variables: `HANGAR_LIVE_BROWSER=1` drives a real headless Chrome/Edge/Brave

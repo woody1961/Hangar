@@ -12,19 +12,20 @@ If macOS says it can't check Hangar: open System Settings > Privacy & Security, 
 (Right-click > Open no longer works for this on macOS 15 and later.) This is needed once, because the app isn't
 notarised by Apple.
 Windows: double-click Hangar-Windows.exe.
+Linux: make the file runnable and start it (chmod +x Hangar-Linux-x64 && ./Hangar-Linux-x64; on an ARM computer
+such as a Raspberry Pi, Hangar-Linux-arm64). It needs the usual desktop libraries, which most Linux desktops already
+have; on Debian or Ubuntu, if one is missing:
+  sudo apt install libwayland-client0 libwayland-cursor0 libwayland-egl1 libx11-xcb1 libxkbcommon-x11-0 libegl1 libxcursor1
 The Hangar window opens straight away; no browser is needed. Close the window to quit.
 
   Hangar.app / Hangar-macOS.zip (macOS 11 or later, Apple Silicon and Intel)
   Hangar-Windows.exe (Windows 10 and 11)
-
-Not built here:
-  Linux: needs a Linux computer or Docker (run scripts/build-linux.sh there)
+  Hangar-Linux-x64 (Linux, most PCs)
+  Hangar-Linux-arm64 (Linux, ARM, e.g. Raspberry Pi)
 
 Mac: unzip Hangar-macOS.zip and drag Hangar to Applications (see above if macOS blocks it the first time).
 Windows: double-click Hangar-Windows.exe. If SmartScreen warns about an unknown publisher, choose More info, then
 Run anyway.
-Linux: on the Linux computer, run scripts/build-linux.sh from the source folder (it needs Go and the packages it lists),
-then run ./Hangar-Linux-x64.
 
 Where your data lives
 ---------------------

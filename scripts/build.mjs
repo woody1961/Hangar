@@ -1,7 +1,7 @@
 // Builds the Hangar desktop app into release/:
 //   Hangar.app (and Hangar-macOS.zip)  one Mac app for Apple Silicon and Intel   (needs a Mac with Xcode's tools)
 //   Hangar-Windows.exe                 Windows 10 and 11                         (builds anywhere)
-//   Hangar-Linux-x64                   Linux                                     (built on Linux, or with Docker running)
+//   Hangar-Linux-x64, -arm64           Linux on PCs and on ARM computers         (built on Linux, or with Docker running)
 //
 //   npm run build
 //
@@ -117,9 +117,13 @@ built.push("Hangar-Windows.exe (Windows 10 and 11)");
 const linuxScript = join(root, "scripts", "build-linux.sh");
 chmodSync(linuxScript, 0o755);
 if (process.platform === "linux" || can("docker", ["info"])) {
-  console.log("Building Hangar for Linux");
-  execFileSync(linuxScript, [join(release, "Hangar-Linux-x64"), version], { cwd: root, stdio: "inherit" });
-  built.push("Hangar-Linux-x64");
+  for (const [arch, file, label] of [["amd64", "Hangar-Linux-x64", "most PCs"], ["arm64", "Hangar-Linux-arm64", "ARM, e.g. Raspberry Pi"]]) {
+    console.log(`Building Hangar for Linux (${arch})`);
+    // a path inside the project: the build runs in a container that sees the project folder only
+    execFileSync("sh", [linuxScript, `release/${file}`, version, arch], { cwd: root, stdio: "inherit" });
+    chmodSync(join(release, file), 0o755);
+    built.push(`${file} (Linux, ${label})`);
+  }
 } else {
   skipped.push("Linux: needs a Linux computer or Docker (run scripts/build-linux.sh there)");
 }
@@ -138,6 +142,10 @@ If macOS says it can't check Hangar: open System Settings > Privacy & Security, 
 (Right-click > Open no longer works for this on macOS 15 and later.) This is needed once, because the app isn't
 notarised by Apple.
 Windows: double-click Hangar-Windows.exe.
+Linux: make the file runnable and start it (chmod +x Hangar-Linux-x64 && ./Hangar-Linux-x64; on an ARM computer
+such as a Raspberry Pi, Hangar-Linux-arm64). It needs the usual desktop libraries, which most Linux desktops already
+have; on Debian or Ubuntu, if one is missing:
+  sudo apt install libwayland-client0 libwayland-cursor0 libwayland-egl1 libx11-xcb1 libxkbcommon-x11-0 libegl1 libxcursor1
 The Hangar window opens straight away; no browser is needed. Close the window to quit.
 
 ${built.map((b) => "  " + b).join("\n")}
@@ -145,8 +153,6 @@ ${skipped.length ? "\nNot built here:\n" + skipped.map((s) => "  " + s).join("\n
 Mac: unzip Hangar-macOS.zip and drag Hangar to Applications (see above if macOS blocks it the first time).
 Windows: double-click Hangar-Windows.exe. If SmartScreen warns about an unknown publisher, choose More info, then
 Run anyway.
-Linux: on the Linux computer, run scripts/build-linux.sh from the source folder (it needs Go and the packages it lists),
-then run ./Hangar-Linux-x64.
 
 Where your data lives
 ---------------------

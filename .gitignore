@@ -14,7 +14,6 @@ images/
 # Build leftovers (the downloads that are shared are release/Hangar-macOS.zip and release/Hangar-Windows.exe)
 /Hangar.app/
 /release/Hangar.app/
-/release/Hangar-Linux-*
 /dist/
 node_modules/
 

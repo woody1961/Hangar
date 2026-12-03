@@ -30,7 +30,7 @@ Everything stays on your computer. Hangar never sees or stores your RSI password
 |---|---|
 | Mac | Unzip **Hangar-macOS.zip**, drag **Hangar** to Applications, and open it from there or from Launchpad. The first time macOS blocks it: see *macOS says it can't check Hangar* in [Troubleshooting](#13-troubleshooting). |
 | Windows | Double-click **Hangar-Windows.exe**. If SmartScreen warns about an unknown publisher, choose **More info**, then **Run anyway**. You can keep the file anywhere, for example in a folder under Documents, and pin it to the taskbar once it's running. |
-| Linux | Build it once with `scripts/build-linux.sh` (see the README), then run `./Hangar-Linux-x64`. |
+| Linux | Download **Hangar-Linux-x64** (most PCs) or **Hangar-Linux-arm64** (ARM computers such as a Raspberry Pi), make it runnable with `chmod +x Hangar-Linux-x64`, and start it with `./Hangar-Linux-x64`. Most Linux desktops already have the libraries it uses; the README lists them for Debian and Ubuntu. |
 
 The Hangar window opens straight away; no browser is needed. Close the window to quit.
 
